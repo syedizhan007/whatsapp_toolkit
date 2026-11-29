@@ -10,106 +10,46 @@ license: mit
 startup_duration_timeout: 60s
 ---
 
-# 💬 WhatsApp Business Assistant
+# WhatsApp Toolkit
 
-A professional business communication platform for legitimate customer service automation and business operations.
+A WhatsApp automation toolkit for small businesses: a web dashboard with subscription-based login, an admin verification panel and calendar-based auto-expiry, backed by Supabase.
 
-## ✅ Compliance & Responsible Use
+## What's in the repo
 
-This tool is designed for **legitimate business use only** in accordance with WhatsApp's Business Policy.
+| Folder | Purpose |
+|---|---|
+| `dashboard/` | Web dashboard (HTML/CSS/JS): login, WhatsApp connection and admin views |
+| `backend/` | Node.js + Express API: auth middleware, routes and services |
+| `bulk-sender/` | Campaign-style messaging tool with scheduling, delays and blacklist |
+| `whatsapp-mcp/` | MCP server so Claude can work with WhatsApp |
 
-### Anti-Spam Measures
-- ✅ Rate limiting enforced
-- ✅ User authentication required
-- ✅ Activity logging for compliance
-- ✅ Customer consent validation
+## Features
 
-### Data Privacy
-- ✅ Encrypted storage (Supabase)
-- ✅ GDPR-compliant
-- ✅ No third-party data sharing
+- Supabase-backed subscription login
+- Admin panel to verify users live
+- Subscriptions that expire automatically on their calendar date
+- Environment-based configuration (see `.env.example`)
 
-**⚠️ Disclaimer:** Users must obtain customer consent, respect opt-outs, and comply with local telecommunications regulations. Misuse for spam or harassment is prohibited.
+## Tech stack
 
-## 🎯 Legitimate Use Cases
+HTML · CSS · JavaScript · Node.js · Express · Supabase (PostgreSQL) · Docker
 
-- **Customer Service:** Automated FAQ responses
-- **Appointment Scheduling:** Booking confirmations
-- **Order Tracking:** Status updates
-- **Business Analytics:** Customer insights
-- **Deal Management:** Sales pipeline
+## Run locally
 
-## 🛠️ Tech Stack
-
-- **Backend:** Node.js + Express
-- **WhatsApp:** Baileys (official library)
-- **Database:** Supabase (PostgreSQL)
-- **AI:** Groq API (customer service)
-- **Frontend:** HTML/CSS/JS
-
-## 📦 Environment Variables
-
-Set these in Space settings:
+Requires Node.js 16+ and a Supabase project.
 
 ```bash
-PORT=7860
-GROQ_API_KEY=your_groq_api_key
-SUPABASE_URL=your_supabase_url
-SUPABASE_ANON_KEY=your_supabase_key
-NODE_ENV=production
-HEADLESS=true
+cp .env.example .env     # set SUPABASE_URL and SUPABASE_ANON_KEY
+npm install
+npm start
 ```
 
-## 🚀 Quick Start
+See `MAIN_README.md` for per-folder instructions (dashboard, bulk sender, MCP server).
 
-1. **Login:** admin/admin123 (change immediately)
-2. **Connect WhatsApp:** Scan QR code
-3. **Configure:** Set business info
-4. **Start:** Manage communications
+## Responsible use
 
-## 🔒 Security Features
+Only message people who have opted in, respect opt-outs, and follow WhatsApp's terms and your local regulations.
 
-- JWT authentication
-- Rate limiting (100 req/min)
-- Helmet security headers
-- Input sanitization
-- Multi-tenant isolation
+## Author
 
-## 📊 Features
-
-### 1. Number Validator
-Verify phone numbers before messaging
-
-### 2. Campaign Manager
-- Targeted campaigns
-- Delivery tracking
-- Engagement metrics
-
-### 3. AI Agent
-- Customer service responses
-- Context-aware conversations
-- Deal detection
-
-### 4. Analytics
-- Message statistics
-- Customer insights
-- Performance metrics
-
-## 📝 API Endpoints
-
-- `GET /health` - Health check
-- `GET /api/whatsapp/status` - Connection status
-- `POST /api/whatsapp/send-message` - Send message
-- `GET /api/deals/tracked` - Get deals
-
-## 📄 License
-
-MIT - See LICENSE file
-
-## 🔗 Support
-
-For issues: GitHub repository
-
----
-
-**Important:** This Space requires WhatsApp QR scanning on first use. Use responsibly and ethically.
+Syed Izhan · [GitHub](https://github.com/syedizhan007) · [LinkedIn](https://www.linkedin.com/in/syed-izhan/)
